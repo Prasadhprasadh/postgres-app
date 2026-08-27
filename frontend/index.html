@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>My User App</title>
+</head>
+
+<body>
+
+<h1>User Application</h1>
+
+<input
+    id="name"
+    type="text"
+    placeholder="Enter name"
+>
+
+<button onclick="addUser()">
+    Add User
+</button>
+<button onclick="loadUsers()">Get User's</button>
+
+<h2>Users</h2>
+
+<ul id="users"></ul>
+
+
+<script>
+
+async function loadUsers() {
+
+    var response = await fetch("/api/users");
+
+    var users = await response.json();
+
+    var list = document.getElementById("users");
+
+    list.innerHTML = "";
+
+    users.forEach(user => {
+
+        var li = document.createElement("li");
+
+        li.innerText = user.id + " - " + user.name;
+
+        list.appendChild(li);
+
+    });
+}
+
+
+async function addUser() {
+
+    var name = document.getElementById("name").value;
+
+    if (!name) {
+        return;
+    }
+
+    await fetch("/api/users", {
+
+        method: "POST",
+
+        headers: {
+            "Content-Type": "application/json"
+        },
+
+        body: JSON.stringify({
+            name: name
+        })
+
+    });
+
+    document.getElementById("name").value = "";
+
+    //loadUsers();
+}
+
+
+//loadUsers();
+
+</script>
+
+</body>
+
+</html>

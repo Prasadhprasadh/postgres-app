@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: frontend
+  namespace: myapp-postgres
+
+spec:
+
+  replicas: 1
+
+  selector:
+    matchLabels:
+      app: frontend
+
+  template:
+
+    metadata:
+      labels:
+        app: frontend
+
+    spec:
+
+      containers:
+
+        - name: frontend-container
+
+          image: my-frontend-postgres:1.0
+
+          imagePullPolicy: Never
+
+          ports:
+            - containerPort: 80
