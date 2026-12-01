@@ -25,9 +25,9 @@ spec:
 
         - name: frontend-container
 
-          image: my-frontend-postgres:2.0
+          image: prasadhkk/my-frontend-postgres:52f015ebffcdf50e4ae9130cf1862b8c15a72d92
 
-          imagePullPolicy: Never
+          imagePullPolicy: IfNotPresent
 
           ports:
             - containerPort: 80
