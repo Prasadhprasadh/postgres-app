@@ -25,7 +25,7 @@ spec:
 
         - name: frontend-container
 
-          image: my-frontend-postgres:1.0
+          image: my-frontend-postgres:2.0
 
           imagePullPolicy: Never
 
