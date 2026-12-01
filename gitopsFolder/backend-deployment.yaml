@@ -25,7 +25,7 @@ spec:
 
         - name: backend-container
 
-          image: my-backend-postgres:1.0
+          image: my-backend-postgres:2.0
 
           imagePullPolicy: Never
 
