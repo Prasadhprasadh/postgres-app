@@ -25,9 +25,9 @@ spec:
 
         - name: backend-container
 
-          image: my-backend-postgres:2.0
+          image: prasadhkk/my-backend-postgres:78d863e6ef4e0102aef6e3a058dee3c1257b882d
 
-          imagePullPolicy: Never
+          imagePullPolicy: IfNotPresent
 
           ports:
             - containerPort: 8000
